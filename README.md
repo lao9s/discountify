@@ -262,29 +262,31 @@ Ensure the following configuration in the discountify.php file:
 // config/discountify.php
 'fire_events' => env('DISCOUNTIFY_FIRE_EVENTS', true) // Toggle event dispatching
 ```
- 
-```php
-// app/Providers/EventServiceProvider.php
 
+Register event listeners in your `AppServiceProvider` (Laravel 11+) or `EventServiceProvider` (Laravel 10):
+
+```php
 use Illuminate\Support\Facades\Event;
 use Safemood\Discountify\Events\DiscountAppliedEvent;
+use Safemood\Discountify\Events\CouponAppliedEvent;
 
 public function boot(): void
 {
     Event::listen(function (DiscountAppliedEvent $event) {
         // Your event handling logic here
-        // Ex : Mail to costumer
+        // Ex : Mail to customer
         // dd($event);
     });
 
-    Event::listen(function (CouponAppliedEvent $event) { // Added
+    Event::listen(function (CouponAppliedEvent $event) {
         // Your event handling logic for CouponAppliedEvent here
         // Example: Log coupon usage
         // dd($event);
     });
 }
 ```
-Check the [Laravel Events documentation](https://laravel.com/docs/10.x/events#registering-events-and-listeners) for more details.
+
+Check the [Laravel Events documentation](https://laravel.com/docs/events#registering-events-and-listeners) for more details.
 
 ### Coupon Based Discounts
 
